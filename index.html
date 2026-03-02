@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ GARENA SUPREME GIVEAWAY 2026 - ULTIMATE EDITION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0a0e27;
+            --bg-card: rgba(20, 33, 61, 0.95);
+            --neon-blue: #00f2ff;
+            --neon-pink: #ff006e;
+            --gold: #ffd700;
+            --success: #00ff88;
+            --danger: #ff4444;
+            --rainbow: linear-gradient(135deg, #ff006e, #ffd700, #00f2ff, #b500ff);
+            --purple: #b500ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0d0f1f 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        body.light-mode {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 50%, #f0f0f0 100%);
+            color: #333;
+        }
+
+        /* THEME TOGGLE */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9998;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+            padding: 12px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 800;
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.5);
+        }
+
+        /* ADMIN BUTTON */
+        .admin-btn {
+            position: fixed;
+            top: 20px;
+            right: 160px;
+            z-index: 9998;
+            background: linear-gradient(135deg, #ff006e, #ffd700);
+            padding: 12px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 800;
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            display: none;
+        }
+
+        .admin-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(255, 0, 110, 0.6);
+        }
+
+        /* SPINNER */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(0, 242, 255, 0.2);
+            border-top: 4px solid var(--neon-blue);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #particle-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        .wrapper {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .premium-header {
+            width: 100%;
+            max-width: 900px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(0, 242, 255, 0.1));
+            padding: 30px;
+            border-radius: 30px;
+            border: 2px solid var(--gold);
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.2);
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { box-shadow: 0 0 60px rgba(255, 215, 0, 0.2); }
+            50% { box-shadow: 0 0 100px rgba(255, 215, 0, 0.4); }
+        }
+
+        .premium-badge {
+            display: inline-block;
+            background: var(--rainbow);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            animation: rotate 3s linear infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .container {
+            background: var(--bg-card);
+            width: 100%;
+            max-width: 900px;
+            padding: 60px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+        }
+
+        body.light-mode .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+
+        h1 {
+            font-weight: 900;
+            font-size: 45px;
+            background: var(--rainbow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            margin: 0 0 45px 0;
+            letter-spacing: 4px;
+        }
+
+        h2 {
+            font-size: 24px;
+            color: var(--neon-blue);
+            margin: 30px 0 20px 0;
+            text-align: left;
+            letter-spacing: 1.5px;
+        }
+
+        body.light-mode h2 { color: #0066cc; }
+
+        .btn {
+            width: 100%;
+            padding: 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-size: 17px;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1.5px;
+            transition: all 0.4s ease;
+        }
+
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-blue {
+            background: linear-gradient(135deg, var(--neon-blue), #00b8d4);
+            color: #000;
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.3);
+        }
+
+        .btn-blue:hover:not(:disabled) {
+            box-shadow: 0 0 80px rgba(0, 242, 255, 0.6);
+            transform: translateY(-5px);
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, var(--success), #00ff88);
+            color: #000;
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-green:hover:not(:disabled) {
+            box-shadow: 0 0 80px rgba(0, 255, 136, 0.6);
+            transform: translateY(-5px);
+        }
+
+        .btn-lucky {
+            background: var(--rainbow);
+            background-size: 300% 300%;
+            color: white;
+            animation: flow 4s linear infinite;
+            box-shadow: 0 0 50px rgba(181, 0, 255, 0.4);
+        }
+
+        @keyframes flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .tab-section { display: none; }
+        .tab-section.active { display: block; }
+
+        .form-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            color: var(--neon-blue);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(0, 242, 255, 0.3);
+            border-radius: 18px;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.4s ease;
+        }
+
+        body.light-mode input,
+        body.light-mode select,
+        body.light-mode textarea {
+            background: rgba(0, 0, 0, 0.05);
+            color: #333;
+            border-color: rgba(0, 0, 0, 0.2);
+        }
+
+        input::placeholder { color: rgba(255, 255, 255, 0.4); }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.35);
+            background: rgba(0, 242, 255, 0.12);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.15), rgba(181, 0, 255, 0.15));
+            padding: 22px;
+            border-radius: 22px;
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 700;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 900;
+            background: var(--rainbow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            margin: 5px;
+        }
+
+        .badge-blue {
+            background: linear-gradient(135deg, var(--neon-blue), #00b8d4);
+            color: #000;
+        }
+
+        .badge-gold {
+            background: linear-gradient(135deg, var(--gold), #ffed4e);
+            color: #000;
+        }
+
+        .badge-pink {
+            background: linear-gradient(135deg, var(--neon-pink), #ff4081);
+            color: white;
+        }
+
+        .badge-purple {
+            background: linear-gradient(135deg, #b500ff, #e91e63);
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .modal.show { display: flex; }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 30px;
+            border: 2px solid var(--neon-blue);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 0 60px rgba(0, 242, 255, 0.4);
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        body.light-mode .modal-content {
+            background: white;
+            border-color: #0066cc;
+            color: #333;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            cursor: pointer;
+            font-size: 28px;
+            color: var(--neon-pink);
+        }
+
+        #fake-notify {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.25), rgba(0, 242, 255, 0.25));
+            border: 2px solid var(--neon-blue);
+            padding: 20px 40px;
+            border-radius: 60px;
+            font-size: 14px;
+            z-index: 9999;
+            box-shadow: 0 0 60px rgba(0, 242, 255, 0.4);
+            display: none;
+            backdrop-filter: blur(30px);
+            animation: slideIn 0.5s ease-out;
+            font-weight: 700;
+            max-width: 90%;
+        }
+
+        @keyframes slideIn { from { transform: translate(-50%, -200px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--danger);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+            animation: pulse 0.5s infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+        .tabs-nav {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+            overflow-x: auto;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 14px 20px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 13px;
+            border-bottom: 4px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            color: var(--neon-blue);
+            border-bottom-color: var(--neon-blue);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .quest-card {
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.12), rgba(181, 0, 255, 0.12));
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            margin-bottom: 14px;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .quest-card:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+
+        .quest-info { flex: 1; }
+
+        .quest-name {
+            font-weight: 800;
+            color: var(--neon-blue);
+            margin-bottom: 6px;
+        }
+
+        .quest-progress {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-bottom: 6px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--rainbow);
+            transition: width 0.3s ease;
+        }
+
+        .quest-reward {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .reward-badge {
+            background: linear-gradient(135deg, var(--gold), #ffed4e);
+            color: #000;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .quest-btn {
+            padding: 6px 12px;
+            background: linear-gradient(135deg, var(--neon-blue), #00b8d4);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .quest-btn:hover:not(:disabled) {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.5);
+        }
+
+        .quest-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* SPIN WHEEL */
+        .spin-wheel-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            perspective: 1000px;
+        }
+
+        .spin-wheel {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: conic-gradient(#ff006e, #ffd700, #00f2ff, #b500ff, #ff006e);
+            box-shadow: 0 0 80px rgba(255, 0, 110, 0.6), inset 0 0 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            position: relative;
+            cursor: pointer;
+            animation: wheelIdle 3s ease-in-out infinite;
+        }
+
+        @keyframes wheelIdle {
+            0%, 100% { transform: scale(1) rotateZ(0deg); }
+            50% { transform: scale(1.05) rotateZ(5deg); }
+        }
+
+        .spin-wheel.spinning {
+            animation: wheelSpin 3s cubic-bezier(0.17, 0.67, 0.12, 0.98) 1;
+        }
+
+        @keyframes wheelSpin {
+            0% { transform: rotateZ(0deg); }
+            100% { transform: rotateZ(3600deg); }
+        }
+
+        .spin-pointer {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid var(--gold);
+            z-index: 10;
+        }
+
+        /* FRIENDS */
+        .friends-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            height: 600px;
+            margin-top: 20px;
+        }
+
+        .friends-list {
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.12), rgba(181, 0, 255, 0.12));
+            border-radius: 20px;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .friend-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .friend-item:hover {
+            background: rgba(0, 242, 255, 0.15);
+            transform: translateX(5px);
+        }
+
+        .friend-item.active {
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.25), rgba(181, 0, 255, 0.25));
+            border-color: var(--neon-blue);
+        }
+
+        .friend-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--danger);
+        }
+
+        .friend-status.online {
+            background: var(--success);
+            box-shadow: 0 0 10px var(--success);
+        }
+
+        .friend-name {
+            flex: 1;
+            font-weight: 800;
+            font-size: 13px;
+            color: var(--neon-blue);
+        }
+
+        /* CHAT */
+        .chat-container {
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.12), rgba(181, 0, 255, 0.12));
+            border-radius: 20px;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+        }
+
+        .chat-header-name {
+            font-weight: 900;
+            color: var(--neon-blue);
+            font-size: 16px;
+        }
+
+        .chat-header-status {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-message {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            word-wrap: break-word;
+            border-left: 3px solid var(--neon-blue);
+            animation: messageSlide 0.3s ease-out;
+        }
+
+        @keyframes messageSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .chat-message.own {
+            background: rgba(0, 242, 255, 0.15);
+            border-left-color: var(--neon-blue);
+            margin-left: 30px;
+        }
+
+        .chat-message.other {
+            background: rgba(181, 0, 255, 0.15);
+            border-left-color: var(--neon-pink);
+            margin-right: 30px;
+        }
+
+        .chat-time {
+            font-size: 10px;
+            opacity: 0.5;
+            margin-top: 4px;
+        }
+
+        .chat-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-group input {
+            flex: 1 !important;
+            padding: 10px 15px !important;
+            font-size: 12px !important;
+        }
+
+        .chat-send-btn {
+            padding: 10px 20px !important;
+            background: linear-gradient(135deg, var(--neon-blue), #00b8d4) !important;
+            color: #000 !important;
+            border: none !important;
+            border-radius: 10px !important;
+            font-weight: 800 !important;
+            cursor: pointer !important;
+            width: auto !important;
+            margin: 0 !important;
+            font-size: 12px !important;
+        }
+
+        .chat-send-btn:hover:not(:disabled) {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.5) !important;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 242, 255, 0.3); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0, 242, 255, 0.6); }
+
+        /* ACHIEVEMENT */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .achievement-item {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 0, 110, 0.2));
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            text-align: center;
+            font-size: 11px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover {
+            transform: scale(1.05);
+            border-color: var(--gold);
+        }
+
+        .achievement-icon { font-size: 32px; margin-bottom: 5px; }
+
+        .achievement-name {
+            font-weight: 800;
+            margin-bottom: 3px;
+            font-size: 10px;
+            color: var(--neon-blue);
+        }
+
+        .achievement-locked { opacity: 0.4; filter: grayscale(1); }
+
+        .achievement-check {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--success);
+            color: #000;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 12px;
+        }
+
+        /* LEADERBOARD */
+        .leaderboard-section {
+            width: 100%;
+            max-width: 900px;
+            background: linear-gradient(135deg, rgba(181, 0, 255, 0.15), rgba(0, 242, 255, 0.15));
+            padding: 50px;
+            border-radius: 50px;
+            border: 2px solid rgba(181, 0, 255, 0.3);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+            margin-bottom: 40px;
+        }
+
+        .leaderboard-section h3 {
+            text-align: center;
+            background: var(--rainbow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            margin: 0 0 30px 0;
+            font-size: 22px;
+            letter-spacing: 2px;
+            font-weight: 900;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 18px;
+            background: rgba(0, 242, 255, 0.12);
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            border-radius: 28px;
+            color: var(--neon-blue);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: rgba(0, 242, 255, 0.35);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.4);
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            animation: slideDown 0.5s ease-out;
+            position: relative;
+        }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+            font-weight: 900;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        /* SHOP */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .shop-item {
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.12), rgba(181, 0, 255, 0.12));
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .shop-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+        }
+
+        .shop-icon { font-size: 32px; margin-bottom: 10px; }
+
+        .shop-name {
+            font-weight: 800;
+            color: var(--neon-blue);
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .shop-price {
+            font-size: 12px;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .shop-btn {
+            width: 100%;
+            padding: 8px !important;
+            background: linear-gradient(135deg, var(--neon-blue), #00b8d4) !important;
+            color: #000 !important;
+            border: none !important;
+            border-radius: 8px !important;
+            font-weight: 800 !important;
+            cursor: pointer !important;
+            font-size: 12px !important;
+            margin: 0 !important;
+        }
+
+        .shop-btn:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4) !important;
+        }
+
+        /* VOUCHER */
+        .voucher-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 0, 110, 0.2));
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed rgba(255, 215, 0, 0.4);
+            margin: 15px 0;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .voucher-card:hover {
+            transform: scale(1.02);
+            border-color: var(--gold);
+        }
+
+        .voucher-code {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .voucher-discount {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--neon-pink);
+        }
+
+        /* PROFILE */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(0, 242, 255, 0.2);
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 15px;
+            cursor: pointer;
+        }
+
+        .profile-username {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--neon-blue);
+            margin-bottom: 5px;
+        }
+
+        .profile-badges {
+            margin: 15px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .profile-stat {
+            background: rgba(0, 242, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+        }
+
+        .profile-stat-label { font-size: 11px; opacity: 0.7; margin-bottom: 5px; }
+
+        .profile-stat-value { font-size: 20px; font-weight: 900; color: var(--gold); }
+
+        /* 2FA OTP */
+        .otp-input-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .otp-input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 900;
+            border: 2px solid rgba(0, 242, 255, 0.3) !important;
+            border-radius: 10px !important;
+            background: rgba(255, 255, 255, 0.08) !important;
+            color: white !important;
+        }
+
+        .otp-input:focus {
+            border-color: var(--neon-blue) !important;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.4) !important;
+        }
+
+        /* BATTLE */
+        .battle-mode-container {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.15), rgba(0, 242, 255, 0.15));
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .battle-vs {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .battle-player { text-align: center; flex: 1; }
+
+        .battle-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 30px;
+        }
+
+        .battle-hp {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .battle-hp-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00f2ff);
+            transition: width 0.3s ease;
+        }
+
+        /* ADMIN PANEL */
+        .admin-panel {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(255, 215, 0, 0.2));
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid var(--neon-pink);
+            margin-bottom: 20px;
+        }
+
+        .admin-section {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .admin-section:last-child {
+            border-bottom: none;
+        }
+
+        .admin-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--neon-pink);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .admin-stat {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            text-align: center;
+        }
+
+        .admin-stat-label {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .admin-stat-value {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        /* MINI GAMES */
+        .mini-game-container {
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.12), rgba(181, 0, 255, 0.12));
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mini-game-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+        }
+
+        .mini-game-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .mini-game-name {
+            font-weight: 800;
+            color: var(--neon-blue);
+            margin-bottom: 5px;
+        }
+
+        .mini-game-reward {
+            font-size: 12px;
+            color: var(--gold);
+            font-weight: 800;
+        }
+
+        /* GUILD SYSTEM */
+        .guild-card {
+            background: linear-gradient(135deg, rgba(181, 0, 255, 0.15), rgba(0, 242, 255, 0.15));
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(181, 0, 255, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .guild-name {
+            font-weight: 900;
+            font-size: 18px;
+            color: var(--neon-pink);
+            margin-bottom: 10px;
+        }
+
+        .guild-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        .guild-info-item {
+            background: rgba(0, 242, 255, 0.1);
+            padding: 8px;
+            border-radius: 8px;
+            border-left: 3px solid var(--neon-blue);
+        }
+
+        /* EXCHANGE */
+        .exchange-card {
+            background: linear-gradient(135deg, rgba(0, 242, 255, 0.12), rgba(181, 0, 255, 0.12));
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .exchange-from-to {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .exchange-box {
+            flex: 1;
+            background: rgba(0, 242, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            text-align: center;
+        }
+
+        .exchange-arrow {
+            font-size: 24px;
+            color: var(--neon-blue);
+            font-weight: 900;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .friends-container { grid-template-columns: 1fr; height: auto; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 30px 20px; }
+            h1 { font-size: 32px; }
+            .stat-grid { grid-template-columns: repeat(2, 1fr); }
+            .shop-grid { grid-template-columns: repeat(2, 1fr); }
+            .profile-stats { grid-template-columns: 1fr; }
+            .admin-stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">🌙 DARK MODE</button>
+<button class="admin-btn" id="admin-btn" onclick="openAdminPanel()">⚙️ ADMIN</button>
+<canvas id="particle-bg"></canvas>
+<div id="fake-notify"></div>
+
+<div class="wrapper">
+    <!-- ============ PREMIUM HEADER ============ -->
+    <div class="premium-header">
+        <div class="premium-badge">🔥 SUPREME GIVEAWAY V6 2026 ULTIMATE</div>
+        <div style="font-size: 13px; opacity: 0.85; margin-top: 10px;">
+            ✨ 30+ TÍNH NĂNG • 🎮 GAME SIÊU NGẦU • 🎁 QUÀ KHỦNG • 👥 CHAT REALTIME • 💎 GEMS SYSTEM • 🎪 TOURNAMENT
+        </div>
+    </div>
+
+    <!-- ============ MAIN CONTAINER ============ -->
+    <div class="container" id="main-app">
+        <!-- AUTH SCREEN -->
+        <div id="scr-auth" class="tab-section active">
+            <h1>⚡ GIVEAWAY SUPREME</h1>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 30px;">
+                <button class="btn btn-blue" onclick="switchAuthTab('login')">📝 ĐĂNG NHẬP</button>
+                <button class="btn btn-green" onclick="switchAuthTab('register')">✨ ĐĂNG KÝ</button>
+                <button class="btn btn-lucky" onclick="quickAccess()">⚡ CHƠI NGAY</button>
+            </div>
+
+            <!-- LOGIN -->
+            <div id="login-tab" class="tab-section active">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">👤 Username</label>
+                        <input type="text" id="login-user" placeholder="Nhập username..." required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">🔒 Mật khẩu</label>
+                        <input type="password" id="login-pass" placeholder="Nhập mật khẩu..." required>
+                    </div>
+                    <button type="submit" class="btn btn-blue">🔓 ĐĂNG NHẬP</button>
+                </form>
+            </div>
+
+            <!-- REGISTER -->
+            <div id="register-tab" class="tab-section">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label class="form-label">👤 Username (3-20 ký tự)</label>
+                        <input type="text" id="register-user" placeholder="Nhập username..." minlength="3" maxlength="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">📧 Email</label>
+                        <input type="email" id="register-email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">🔒 Mật khẩu (6+ ký tự)</label>
+                        <input type="password" id="register-pass" placeholder="Mật khẩu mạnh..." minlength="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">🔄 Xác nhận mật khẩu</label>
+                        <input type="password" id="register-pass-confirm" placeholder="Nhập lại mật khẩu..." required>
+                    </div>
+                    <button type="submit" class="btn btn-green">✨ ĐĂNG KÝ</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div id="scr-game" class="tab-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;">
+                <div>
+                    <span style="font-size: 14px;">👤 <span style="color: var(--neon-blue); font-weight: 800;" id="u-display">LOADING</span></span>
+                    <span id="rank-display" class="badge badge-blue" style="margin-left: 10px;">BRONZE</span>
+                    <span class="badge badge-gold" style="margin-left: 5px;">💎 Level <span id="level-display">1</span></span>
+                </div>
+                <span class="badge badge-pink" onclick="openProfileModal()" style="cursor: pointer;">👤 XEM HỒ SƠ</span>
+            </div>
+
+            <!-- STATS -->
+            <div class="stat-grid">
+                <div class="stat-item" title="Số lượt quay thường">
+                    <span class="stat-label">⚙️ Quay Thường</span>
+                    <span class="stat-value" id="l-normal">0</span>
+                </div>
+                <div class="stat-item" title="Số lượt quay may mắn">
+                    <span class="stat-label">✨ Lucky Spin</span>
+                    <span class="stat-value" id="l-lucky">0</span>
+                </div>
+                <div class="stat-item" title="Điểm tích lũy">
+                    <span class="stat-label">💎 Điểm</span>
+                    <span class="stat-value" id="points">0</span>
+                </div>
+                <div class="stat-item" title="Combo multiplier hiện tại">
+                    <span class="stat-label">🔥 Combo</span>
+                    <span class="stat-value" id="combo-display">x1.0</span>
+                </div>
+                <div class="stat-item" title="Gems - tiền trong game">
+                    <span class="stat-label">💎 Gems</span>
+                    <span class="stat-value" id="gems">0</span>
+                </div>
+                <div class="stat-item" title="Streak quay liên tiếp">
+                    <span class="stat-label">🔥 Streak</span>
+                    <span class="stat-value" id="streak">0</span>
+                </div>
+            </div>
+
+            <!-- SPIN WHEEL -->
+            <div class="spin-wheel-container">
+                <div class="spin-pointer"></div>
+                <div class="spin-wheel" id="spin-wheel" onclick="spin(false)">
+                    🎰
+                </div>
+            </div>
+
+            <!-- SPIN BUTTONS -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0;">
+                <button class="btn btn-blue" id="bn" onclick="spin(false)">⚙️ QUAY THƯỜNG</button>
+                <button class="btn btn-lucky" id="bl" onclick="spin(true)">⚡ LUCKY SPIN ⚡</button>
+            </div>
+
+            <!-- RESULT BOX -->
+            <div id="res-box" style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(0, 242, 255, 0.15)); border: 2px solid rgba(255, 215, 0, 0.3); border-radius: 25px; padding: 30px; margin: 20px 0; text-align: center; font-size: 24px; font-weight: 900; color: var(--gold); min-height: 80px; display: flex; align-items: center; justify-content: center;">
+                🎯 CHỜ QUAY...
+            </div>
+
+            <!-- SPECIAL BUTTONS -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 18px;">
+                <button class="btn btn-green" onclick="openDailyRewardModal()">📅 QUÀ HÔM</button>
+                <button class="btn btn-green" onclick="openAchievementModal()">🏆 THÀNH TỰU</button>
+                <button class="btn btn-green" onclick="enterBattleMode()">⚔️ CHIẾN ĐẤU</button>
+                <button class="btn btn-green" onclick="openMiniGamesModal()">🎮 GAME</button>
+            </div>
+
+            <!-- MORE BUTTONS -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 18px;">
+                <button class="btn btn-blue" onclick="openGuildModal()">👥 GUILD</button>
+                <button class="btn btn-blue" onclick="openRouletteModal()">🎪 TOURNAMENT</button>
+                <button class="btn btn-blue" onclick="openExchangeModal()">💎 TRAO ĐỔI</button>
+            </div>
+
+            <!-- CODE INPUT -->
+            <div style="display: flex; gap: 12px; margin-bottom: 18px;">
+                <input type="text" id="c-in" placeholder="NHẬP CODE VIP..." maxlength="25">
+                <button class="btn btn-blue" onclick="addCode()" style="width: 100px; margin: 0;">ADD CODE</button>
+            </div>
+
+            <!-- TABS -->
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="switchTab('quests')">📋 QUEST</button>
+                <button class="tab-btn" onclick="switchTab('history')">📜 HISTORY</button>
+                <button class="tab-btn" onclick="switchTab('stats')">📊 STATS</button>
+                <button class="tab-btn" onclick="switchTab('shop')">🛍️ SHOP</button>
+                <button class="tab-btn" onclick="switchTab('vouchers')">🎟️ VOUCHER</button>
+                <button class="tab-btn" onclick="switchTab('cards')">🎫 THẺ GAME</button>
+                <button class="tab-btn" onclick="switchTab('friends')">👥 FRIENDS</button>
+                <button class="tab-btn" onclick="logout()" style="color: var(--danger);">🚪 THOÁT</button>
+            </div>
+
+            <!-- QUESTS TAB -->
+            <div id="quests-tab" class="tab-content active">
+                <h2>📋 Nhiệm vụ hôm nay</h2>
+                <div id="quests-daily" style="max-height: 400px; overflow-y: auto;"></div>
+                <h2 style="margin-top: 25px;">📆 Nhiệm vụ tuần</h2>
+                <button class="btn btn-green" onclick="openWeeklyChallengesModal()" style="margin-bottom: 20px;">📋 Xem Challenge Tuần</button>
+                <div id="quests-weekly" style="max-height: 400px; overflow-y: auto;"></div>
+            </div>
+
+            <!-- STATS TAB -->
+            <div id="stats-tab" class="tab-content">
+                <h2>📊 Thống kê của bạn</h2>
+                <canvas id="stats-chart" style="max-height: 300px; margin: 20px 0;"></canvas>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+                    <div style="background: rgba(0, 242, 255, 0.1); padding: 15px; border-radius: 12px; border: 1px solid rgba(0, 242, 255, 0.2);">
+                        <div style="font-size: 11px; opacity: 0.7; margin-bottom: 5px;">Win Rate</div>
+                        <div style="font-size: 24px; font-weight: 900; color: var(--gold);" id="stats-winrate">0%</div>
+                    </div>
+                    <div style="background: rgba(0, 242, 255, 0.1); padding: 15px; border-radius: 12px; border: 1px solid rgba(0, 242, 255, 0.2);">
+                        <div style="font-size: 11px; opacity: 0.7; margin-bottom: 5px;">Avg Reward</div>
+                        <div style="font-size: 24px; font-weight: 900; color: var(--gold);" id="stats-avg">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HISTORY TAB -->
+            <div id="history-tab" class="tab-content">
+                <h2>📜 Lịch sử nhận quà</h2>
+                <div style="margin-bottom: 15px; display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="filter-btn active" onclick="filterHistory('all')">TẤT CẢ</button>
+                    <button class="filter-btn" onclick="filterHistory('today')">HÔM NAY</button>
+                    <button class="filter-btn" onclick="filterHistory('week')">TUẦN NÀY</button>
+                    <button class="filter-btn" onclick="filterHistory('month')">THÁNG NÀY</button>
+                </div>
+                <div id="my-hist" style="max-height: 400px; overflow-y: auto;"></div>
+            </div>
+
+            <!-- SHOP TAB -->
+<div id="shop-tab" class="tab-content">
+    <h2>🛍️ Cửa hàng</h2>
+    <button class="btn btn-lucky" onclick="openItemShopModal()" style="margin-bottom: 20px;">🛍️ Mở Cửa Hàng</button>
+    <button class="btn btn-blue" onclick="openGemsToCardModal()" style="margin-bottom: 20px;">💎 Đổi Gems Lấy Thẻ</button>
+    <button class="btn btn-green" onclick="openSeasonalPassModal()" style="margin-bottom: 20px;">🎁 Season Pass</button>
+    <button class="btn btn-purple" onclick="openEnchantmentModal()" style="margin-bottom: 20px; background: linear-gradient(135deg, #b500ff, #e91e63);">✨ Enchantment</button>
+    <div id="shop-items" class="shop-grid"></div>
+</div>
+
+            <!-- VOUCHERS TAB -->
+            <div id="vouchers-tab" class="tab-content">
+                <h2>🎟️ Mã giảm giá của tôi</h2>
+                <div id="vouchers-list"></div>
+            </div>
+
+            <!-- CARDS TAB -->
+            <div id="cards-tab" class="tab-content">
+                <h2>🎫 Xác minh thẻ Game</h2>
+                <button class="btn btn-blue" onclick="openVerifyCardModal()" style="margin-bottom: 20px;">🔑 Nhập thẻ mới</button>
+                <div id="cards-list"></div>
+            </div>
+
+            <!-- FRIENDS TAB -->
+            <div id="friends-tab" class="tab-content">
+                <h2>👥 Bạn bè & Chat</h2>
+                <div style="margin-bottom: 20px;">
+                    <div style="display: flex; gap: 8px; margin-bottom: 15px;">
+                        <input type="text" id="add-friend-input" placeholder="Tìm bạn..." maxlength="20">
+                        <button class="btn btn-green" onclick="sendFriendRequest()" style="width: 120px; margin: 0; padding: 12px;">THÊM BẠN</button>
+                    </div>
+                    <div id="friend-requests" style="display: none; background: rgba(255, 215, 0, 0.1); padding: 15px; border-radius: 12px; border: 1px solid rgba(255, 215, 0, 0.2); margin-bottom: 15px;">
+                        <div style="font-weight: 800; margin-bottom: 10px; color: var(--neon-pink);">📬 Lời mời kết bạn</div>
+                        <div id="requests-list"></div>
+                    </div>
+                </div>
+
+                <div class="friends-container">
+                    <div class="friends-list">
+                        <div style="font-weight: 800; margin-bottom: 10px; color: var(--neon-blue);">Danh sách bạn bè</div>
+                        <div id="friends-list-items" style="flex: 1; overflow-y: auto;"></div>
+                    </div>
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <div>
+                                <div class="chat-header-name" id="chat-friend-name">Chọn bạn để chat</div>
+                                <div class="chat-header-status" id="chat-friend-status"></div>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chat-messages"></div>
+                        <div class="chat-input-group" id="chat-input-group" style="display: none;">
+                            <input type="text" id="chat-input" placeholder="Nhập tin nhắn..." maxlength="100">
+                            <button class="chat-send-btn" onclick="sendMessage()">GỬI</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BATTLE MODE SCREEN -->
+        <div id="scr-battle" class="tab-section">
+            <h1 style="margin-bottom: 30px;">⚔️ CHIẾN ĐẤU</h1>
+            <button class="btn btn-green" onclick="exitBattleMode()" style="margin-bottom: 20px;">← QUAY LẠI</button>
+            
+            <div class="battle-mode-container">
+                <div class="battle-vs">
+                    <div class="battle-player">
+                        <div class="battle-avatar" id="battle-player-avatar">👤</div>
+                        <div style="font-weight: 900; margin-bottom: 10px;"><span id="battle-player-name">PLAYER</span></div>
+                        <div class="battle-hp">
+                            <div class="battle-hp-bar" id="battle-player-hp" style="width: 100%;"></div>
+                        </div>
+                        <div style="font-size: 12px; margin-top: 5px; color: var(--neon-blue);"><span id="battle-player-hp-text">100/100</span></div>
+                    </div>
+
+                    <div style="font-size: 24px; font-weight: 900;">VS</div>
+
+                    <div class="battle-player">
+                        <div class="battle-avatar" id="battle-enemy-avatar">👾</div>
+                        <div style="font-weight: 900; margin-bottom: 10px;"><span id="battle-enemy-name">ENEMY</span></div>
+                        <div class="battle-hp">
+                            <div class="battle-hp-bar" id="battle-enemy-hp" style="width: 100%; background: linear-gradient(90deg, #ff6b6b, #ff4444);"></div>
+                        </div>
+                        <div style="font-size: 12px; margin-top: 5px; color: var(--neon-pink);"><span id="battle-enemy-hp-text">100/100</span></div>
+                    </div>
+                </div>
+
+                <div id="battle-actions" style="margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <button class="btn btn-blue" onclick="battleAttack()">⚙️ QUAY THƯỜNG</button>
+                    <button class="btn btn-lucky" onclick="battleLuckyAttack()">⚡ LUCKY SPIN</button>
+                </div>
+
+                <div id="battle-log" style="margin-top: 20px; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; max-height: 200px; overflow-y: auto; font-size: 12px; border: 1px solid rgba(0,242,255,0.2);"></div>
+                <div id="battle-result" style="margin-top: 20px; text-align: center; font-size: 20px; font-weight: 900; display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div class="leaderboard-section">
+        <h3>🏆 BẢNG VÀNG SERVER REAL-TIME</h3>
+        
+        <div class="filter-group">
+            <button class="filter-btn active" onclick="filterLeaderboard('all')">TẤT CẢ</button>
+            <button class="filter-btn" onclick="filterLeaderboard('today')">HÔM NAY</button>
+            <button class="filter-btn" onclick="filterLeaderboard('weekly')">TUẦN NÀY</button>
+        </div>
+
+        <div id="global-list"></div>
+    </div>
+</div>
+
+<!-- ============ MODALS - ALL INSIDE WRAPPER ============ -->
+
+<!-- Achievement Modal -->
+<div id="achievement-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('achievement-modal')">✕</span>
+        <h2 style="margin-top: 0;">🏆 Thành tựu & Badges</h2>
+        <div id="achievement-list" class="achievement-grid"></div>
+    </div>
+</div>
+
+<!-- Daily Reward Modal -->
+<div id="daily-reward-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('daily-reward-modal')">✕</span>
+        <h2 style="margin-top: 0;">📅 Nhận quà hàng ngày</h2>
+        <div id="daily-reward-list"></div>
+    </div>
+</div>
+
+<!-- Profile Modal -->
+<div id="profile-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('profile-modal')">✕</span>
+        <div id="profile-content"></div>
+    </div>
+</div>
+
+<!-- Verify Card Modal -->
+<div id="verify-card-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('verify-card-modal')">✕</span>
+        <h2 style="margin-top: 0;">🎫 Xác minh thẻ Garena/Zing</h2>
+        <form onsubmit="verifyCard(event)">
+            <div class="form-group">
+                <label class="form-label">Chọn loại thẻ</label>
+                <select id="card-type" required>
+                    <option value="">-- Chọn --</option>
+                    <option value="garena">Thẻ Garena</option>
+                    <option value="zing">Thẻ Zing</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mã thẻ</label>
+                <input type="text" id="card-code" placeholder="Nhập mã thẻ..." required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Số PIN</label>
+                <input type="password" id="card-pin" placeholder="Nhập PIN..." required>
+            </div>
+            <button type="submit" class="btn btn-blue">✅ Xác minh</button>
+        </form>
+    </div>
+</div>
+
+<!-- Exchange Modal -->
+<div id="exchange-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('exchange-modal')">✕</span>
+        <h2 style="margin-top: 0;">💎 Trao đổi Gems</h2>
+        <form onsubmit="exchangeGems(event)">
+            <div class="form-group">
+                <label class="form-label">Username cần trao đổi</label>
+                <input type="text" id="exchange-username" placeholder="Nhập username..." required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Số lượng Gems</label>
+                <input type="number" id="exchange-amount" placeholder="0" min="1" required>
+            </div>
+            <button type="submit" class="btn btn-blue">✅ Gửi</button>
+        </form>
+    </div>
+</div>
+
+<!-- Gems to Card Modal -->
+<div id="gems-to-card-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('gems-to-card-modal')">✕</span>
+        <h2 style="margin-top: 0;">💎 Đổi Gems Lấy Thẻ</h2>
+        <div id="gems-to-card-list"></div>
+    </div>
+</div>
+
+<!-- Seasonal Pass Modal -->
+<div id="seasonal-pass-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('seasonal-pass-modal')">✕</span>
+        <div id="seasonal-pass-content"></div>
+    </div>
+</div>
+
+<!-- Enchantment Modal -->
+<div id="enchantment-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('enchantment-modal')">✕</span>
+        <div id="enchantment-content"></div>
+    </div>
+</div>
+
+<!-- Weekly Challenges Modal -->
+<div id="weekly-challenges-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('weekly-challenges-modal')">✕</span>
+        <h2 style="margin-top: 0;">📆 Thử thách hàng tuần</h2>
+        <div id="weekly-challenges-list"></div>
+    </div>
+</div>
+
+<!-- Lucky Draw Modal -->
+<div id="lucky-draw-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('lucky-draw-modal')">✕</span>
+        <div id="lucky-draw-content"></div>
+    </div>
+</div>
+
+<!-- Item Shop Modal -->
+<div id="item-shop-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('item-shop-modal')">✕</span>
+        <h2 style="margin-top: 0;">🛍️ Cửa hàng</h2>
+        <div id="item-shop-list"></div>
+    </div>
+</div>
+
+<!-- Mini Games Modal -->
+<div id="mini-games-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('mini-games-modal')">✕</span>
+        <h2 style="margin-top: 0;">🎮 Mini Games</h2>
+        <div id="mini-games-list"></div>
+    </div>
+</div>
+
+<!-- Guild Modal -->
+<div id="guild-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('guild-modal')">✕</span>
+        <h2 style="margin-top: 0;">👥 Guild System</h2>
+        <div id="guild-content"></div>
+    </div>
+</div>
+
+<!-- Tournament Modal -->
+<div id="roulette-tournament-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('roulette-tournament-modal')">✕</span>
+        <h2 style="margin-top: 0;">🎪 Roulette Tournament</h2>
+        <div id="tournament-content"></div>
+    </div>
+</div>
+
+<!-- Admin Panel Modal -->
+<div id="admin-panel-modal" class="modal">
+    <div class="modal-content" style="max-width: 800px;">
+        <span class="modal-close" onclick="closeModal('admin-panel-modal')">✕</span>
+        <h2 style="margin-top: 0; color: var(--neon-pink);">⚙️ ADMIN PANEL</h2>
+        
+        <div class="admin-panel">
+            <!-- SERVER STATS -->
+            <div class="admin-section">
+                <div class="admin-title">📊 Server Stats</div>
+                <div class="admin-stats-grid">
+                    <div class="admin-stat">
+                        <div class="admin-stat-label">Online Users</div>
+                        <div class="admin-stat-value" id="admin-online-users">0</div>
+                    </div>
+                    <div class="admin-stat">
+                        <div class="admin-stat-label">Total Users</div>
+                        <div class="admin-stat-value" id="admin-total-users">0</div>
+                    </div>
+                    <div class="admin-stat">
+                        <div class="admin-stat-label">Global Jackpot</div>
+                        <div class="admin-stat-value" id="admin-jackpot">0</div>
+                    </div>
+                    <div class="admin-stat">
+                        <div class="admin-stat-label">Total Spins</div>
+                        <div class="admin-stat-value" id="admin-total-spins">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GIFT GEMS -->
+            <div class="admin-section">
+                <div class="admin-title">💎 Gift Gems</div>
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" id="admin-gift-user" placeholder="Nhập username..." required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Số lượng Gems</label>
+                    <input type="number" id="admin-gift-gems" placeholder="0" min="1" required>
+                </div>
+                <button class="btn btn-blue" onclick="adminGiftGems()">💎 GIFT</button>
+            </div>
+
+            <!-- USER MANAGEMENT -->
+            <div class="admin-section">
+                <div class="admin-title">👤 User Management</div>
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" id="admin-user-search" placeholder="Nhập username..." onkeyup="adminSearchUser()">
+                </div>
+                <div id="admin-user-info" style="display: none; background: rgba(0, 242, 255, 0.1); padding: 15px; border-radius: 10px; margin-top: 15px;">
+                    <div style="margin-bottom: 10px;">
+                        <strong>Username:</strong> <span id="admin-user-name"></span>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <strong>Gems:</strong> <span id="admin-user-gems"></span>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <strong>Points:</strong> <span id="admin-user-points"></span>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <strong>Level:</strong> <span id="admin-user-level"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EVENT CONTROL -->
+            <div class="admin-section">
+                <div class="admin-title">🎪 Event Control</div>
+                <div class="form-group">
+                    <label class="form-label">Multiplier Bonus</label>
+                    <input type="number" id="admin-multiplier" placeholder="1.0" min="1.0" step="0.1" value="1.0">
+                </div>
+                <button class="btn btn-blue" onclick="adminSetMultiplier()">✅ Apply</button>
+            </div>
+
+            <!-- VERIFY BADGE -->
+            <div class="admin-section">
+                <div class="admin-title">✓ VERIFY BADGE</div>
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" id="admin-verify-user" placeholder="Nhập username..." required>
+                </div>
+                <button class="btn btn-green" onclick="adminGiveVerifiedBadge()" style="width: 100%;">✓ VERIFY</button>
+            </div>
+
+            <!-- GLOBAL CHAT -->
+            <div class="admin-section">
+                <div class="admin-title">💬 GLOBAL ADMIN CHAT</div>
+                <button class="btn btn-blue" onclick="openAdminGlobalChat()" style="width: 100%; margin: 0;">💬 Mở Chat</button>
+            </div>
+
+            <!-- BROADCAST -->
+            <div class="admin-section">
+                <div class="admin-title">📢 BROADCAST</div>
+                <button class="btn btn-blue" onclick="document.getElementById('admin-broadcast-modal').classList.add('show')" style="width: 100%; margin: 0;">📢 Gửi Broadcast</button>
+            </div>
+
+            <!-- BAN USER -->
+            <div class="admin-section">
+                <div class="admin-title">🚫 BAN USER</div>
+                <button class="btn btn-blue" onclick="document.getElementById('admin-ban-modal').classList.add('show')" style="width: 100%; margin: 0; background: linear-gradient(135deg, var(--danger), #ff6b6b);">🚫 Ban User</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Chat Modal -->
+<div id="admin-chat-modal" class="modal">
+    <div class="modal-content" style="max-width: 700px; max-height: 90vh;">
+        <span class="modal-close" onclick="closeModal('admin-chat-modal')">✕</span>
+        <h2 style="margin-top: 0; color: var(--neon-pink);">💬 GLOBAL ADMIN CHAT</h2>
+        
+        <div id="admin-chat-messages" style="background: rgba(0, 0, 0, 0.3); padding: 15px; border-radius: 12px; height: 400px; overflow-y: auto; margin-bottom: 15px; border: 1px solid rgba(0, 242, 255, 0.2);"></div>
+        
+        <div style="display: flex; gap: 10px;">
+            <input type="text" id="admin-chat-input" placeholder="Gửi tin nhắn đến tất cả..." maxlength="200" style="flex: 1; padding: 12px 15px !important;">
+            <button class="btn btn-blue" onclick="sendAdminGlobalMessage()" style="width: 100px; margin: 0; padding: 12px;">GỬI</button>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Broadcast Modal -->
+<div id="admin-broadcast-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('admin-broadcast-modal')">✕</span>
+        <h2 style="margin-top: 0; color: var(--neon-pink);">📢 BROADCAST MESSAGE</h2>
+        
+        <div class="form-group">
+            <label class="form-label">Nội dung (Max 500 ký tự)</label>
+            <textarea id="admin-broadcast-msg" placeholder="Nhập tin nhắn..." maxlength="500" style="width: 100%; padding: 15px; background: rgba(255,255,255,0.08); border: 2px solid rgba(0, 242, 255, 0.3); border-radius: 12px; color: white; font-family: Montserrat; resize: vertical; min-height: 100px;"></textarea>
+        </div>
+        
+        <button class="btn btn-blue" onclick="adminBroadcast()" style="width: 100%;">📢 GỬI BROADCAST</button>
+    </div>
+</div>
+
+<!-- Admin Ban User Modal -->
+<div id="admin-ban-modal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeModal('admin-ban-modal')">✕</span>
+        <h2 style="margin-top: 0; color: var(--danger);">🚫 BAN USER</h2>
+        
+        <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" id="admin-ban-user" placeholder="Nhập username...">
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Lý do ban</label>
+            <input type="text" id="admin-ban-reason" placeholder="Nhập lý do...">
+        </div>
+        
+        <button class="btn btn-blue" onclick="adminBanUser()" style="width: 100%; background: linear-gradient(135deg, var(--danger), #ff6b6b);">🚫 BAN USER</button>
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="app.js"></script>
+
+</body>
+</html>
